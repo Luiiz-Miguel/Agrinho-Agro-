@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full w-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Sustentável</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700;800&display=swap');
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow: hidden;
+    }
+
+    .page-shell {
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      position: relative;
+    }
+
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.45) 0 1px, transparent 1px),
+        radial-gradient(circle at 70% 60%, rgba(255,255,255,0.28) 0 1px, transparent 1px);
+      background-size: 38px 38px, 54px 54px;
+      mix-blend-mode: soft-light;
+    }
+
+    .field-lines {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -12%;
+      height: 42%;
+      pointer-events: none;
+      opacity: 0.55;
+      background:
+        repeating-radial-gradient(ellipse at 50% 100%, transparent 0 30px, rgba(194, 139, 62, 0.36) 31px 34px);
+      transform: rotate(-1.5deg);
+    }
+
+    .reveal {
+      animation: riseIn 900ms ease both;
+    }
+
+    .delay-1 { animation-delay: 120ms; }
+    .delay-2 { animation-delay: 240ms; }
+    .delay-3 { animation-delay: 360ms; }
+    .delay-4 { animation-delay: 480ms; }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sun-pulse {
+      animation: glow 4s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    .leaf-float {
+      animation: floatLeaf 5s ease-in-out infinite;
+    }
+
+    @keyframes floatLeaf {
+      0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(2deg);
+      }
+    }
+
+    .glass-card {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav-link {
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .nav-link:hover {
+      transform: translateY(-2px);
+      opacity: 0.78;
+    }
+
+    .action-button {
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .action-button:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.05);
+    }
+
+    .feature-card {
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .focus-ring:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full">
+  <div id="app" class="page-shell">
+   <div class="grain"></div>
+   <div class="field-lines"></div>
+   <header class="relative z-10 w-full">
+    <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-10" aria-label="Navegação principal"><a href="#inicio" class="focus-ring flex items-center gap-3 rounded-full" aria-label="Ir para o início"> <span id="logoMark" class="flex h-11 w-11 items-center justify-center rounded-full shadow-lg"> <i data-lucide="sprout" class="h-6 w-6"></i> </span> <span id="brandText" class="font-extrabold tracking-tight">Agro Vivo</span> </a>
+     <div class="hidden items-center gap-7 md:flex"><a href="#equilibrio" class="nav-link focus-ring rounded-full text-sm font-bold">Equilíbrio</a> <a href="#solucoes" class="nav-link focus-ring rounded-full text-sm font-bold">Soluções</a> <a href="#impacto" class="nav-link focus-ring rounded-full text-sm font-bold">Impacto</a>
+     </div>
+    </nav>
+   </header>
+   <main id="inicio" class="relative z-10 w-full">
+    <section class="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pb-12 pt-4 sm:px-8 md:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:pb-16">
+     <div class="max-w-3xl">
+      <div id="eyebrow" class="reveal mb-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold shadow-sm"><i data-lucide="wheat" class="h-4 w-4"></i> Campo produtivo + natureza protegida
+      </div>
+      <h1 id="siteTitle" class="reveal delay-1 leading-[0.95] tracking-tight">Agro forte, futuro sustentável</h1>
+      <p id="siteSubtitle" class="reveal delay-2 mt-5 max-w-2xl font-bold leading-tight">Equilíbrio entre produção e meio ambiente</p>
+      <p id="heroDescription" class="reveal delay-3 mt-5 max-w-2xl leading-relaxed">Um novo caminho para produzir mais, preservar melhor e cuidar das próximas gerações.</p>
+      <div class="reveal delay-4 mt-8 flex flex-col gap-3 sm:flex-row"><a id="primaryButton" href="#solucoes" class="action-button focus-ring inline-flex items-center justify-center gap-2 rounded-full px-6 py-4 text-center font-extrabold shadow-xl"> <span id="primaryButtonText">Conheça as soluções</span> <i data-lucide="arrow-right" class="h-5 w-5"></i> </a> <a id="secondaryButton" href="#impacto" class="action-button focus-ring inline-flex items-center justify-center gap-2 rounded-full border px-6 py-4 text-center font-extrabold"> <i data-lucide="bar-chart-3" class="h-5 w-5"></i> <span id="secondaryButtonText">Ver impacto</span> </a>
+      </div>
+     </div>
+     <aside class="reveal delay-2 relative min-h-[430px] w-full" aria-label="Ilustração de agricultura sustentável">
+      <div id="visualPanel" class="glass-card relative mx-auto flex h-full min-h-[430px] w-full max-w-xl overflow-hidden rounded-[2.5rem] border p-6 shadow-2xl">
+       <div id="sunOrb" class="sun-pulse absolute right-10 top-10 h-24 w-24 rounded-full"></div>
+       <svg class="absolute inset-x-0 bottom-0 h-[75%] w-full" viewbox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path id="hillBack" d="M0 212C92 152 168 174 252 211C347 253 442 133 640 191V420H0V212Z" /> <path id="hillFront" d="M0 286C108 226 197 253 292 291C414 341 492 238 640 273V420H0V286Z" /> <path id="cropLine1" d="M46 374C151 329 262 319 382 337C477 351 547 369 613 394" stroke-width="7" stroke-linecap="round" /> <path id="cropLine2" d="M21 330C132 288 234 285 345 304C459 323 546 333 630 366" stroke-width="7" stroke-linecap="round" /> <path id="cropLine3" d="M76 400C178 364 285 359 399 376C493 390 566 404 622 417" stroke-width="7" stroke-linecap="round" />
+       </svg>
+       <div id="floatingBadge" class="leaf-float absolute left-7 top-8 rounded-3xl border p-4 shadow-xl">
+        <div class="flex items-center gap-3"><span id="badgeIcon" class="flex h-12 w-12 items-center justify-center rounded-2xl"> <i data-lucide="leaf" class="h-7 w-7"></i> </span>
+         <div>
+          <p id="badgeNumber" class="font-extrabold leading-none">-38%</p>
+          <p id="badgeText" class="mt-1 text-xs font-bold">menos desperdício</p>
+         </div>
+        </div>
+       </div>
+       <div id="tractorCard" class="absolute bottom-8 right-7 w-[72%] max-w-sm rounded-[2rem] border p-5 shadow-2xl">
+        <div class="mb-4 flex items-center justify-between"><span id="tractorLabel" class="rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em]">Agro 4.0</span> <i data-lucide="satellite" class="h-6 w-6"></i>
+        </div>
+        <div class="flex items-end gap-4">
+         <div id="tractorIcon" class="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl"><i data-lucide="tractor" class="h-12 w-12"></i>
+         </div>
+         <div>
+          <p id="tractorTitle" class="font-extrabold leading-tight">Produção eficiente com baixo impacto</p>
+          <p id="tractorText" class="mt-2 text-sm leading-relaxed">Mais precisão no plantio, na água e no cuidado com o solo.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </aside>
+    </section>
+    <section id="equilibrio" class="relative z-10 mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
+     <div id="sectionIntro" class="rounded-[2rem] border p-6 shadow-xl sm:p-8">
+      <div class="grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:items-center">
+       <div>
+        <p id="sectionKicker" class="mb-3 text-sm font-extrabold uppercase tracking-[0.24em]">Equilíbrio real</p>
+        <h2 id="sectionTitle" class="leading-tight tracking-tight">Produzir com inteligência é preservar o amanhã</h2>
+       </div>
+       <p id="sectionText" class="leading-relaxed">O futuro do agro depende de escolhas que unem produtividade, conservação dos recursos naturais e responsabilidade social. Quando tecnologia e natureza trabalham juntas, o campo fica mais forte.</p>
+      </div>
+     </div>
+    </section>
+    <section id="solucoes" class="relative z-10 mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
+     <div class="grid gap-5 md:grid-cols-3">
+      <article id="cardOne" class="feature-card rounded-[2rem] border p-6 shadow-xl">
+       <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl"><i data-lucide="radar" class="h-7 w-7"></i>
+       </div>
+       <h3 id="cardOneTitle" class="font-extrabold">Tecnologia no campo</h3>
+       <p id="cardOneText" class="mt-3 leading-relaxed">Uso de dados, irrigação eficiente e manejo inteligente para reduzir desperdícios.</p>
+      </article>
+      <article id="cardTwo" class="feature-card rounded-[2rem] border p-6 shadow-xl">
+       <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl"><i data-lucide="trees" class="h-7 w-7"></i>
+       </div>
+       <h3 id="cardTwoTitle" class="font-extrabold">Solo vivo</h3>
+       <p id="cardTwoText" class="mt-3 leading-relaxed">Práticas que fortalecem a fertilidade natural e protegem a biodiversidade.</p>
+      </article>
+      <article id="cardThree" class="feature-card rounded-[2rem] border p-6 shadow-xl">
+       <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl"><i data-lucide="sun" class="h-7 w-7"></i>
+       </div>
+       <h3 id="cardThreeTitle" class="font-extrabold">Energia limpa</h3>
+       <p id="cardThreeText" class="mt-3 leading-relaxed">Fontes renováveis e processos mais limpos para uma produção de menor impacto.</p>
+      </article>
+     </div>
+    </section>
+    <section id="impacto" class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-8 sm:px-8 lg:px-10">
+     <div id="impactPanel" class="overflow-hidden rounded-[2.5rem] border shadow-2xl">
+      <div class="grid md:grid-cols-[1fr_1.2fr]">
+       <div class="p-7 sm:p-9">
+        <p id="impactKicker" class="mb-3 text-sm font-extrabold uppercase tracking-[0.24em]">Impacto positivo</p>
+        <h2 id="impactTitle" class="leading-tight tracking-tight">Crescer sem esgotar</h2>
+        <p id="impactText" class="mt-4 leading-relaxed">Sustentabilidade no agro não significa produzir menos. Significa produzir melhor: com menor perda, maior eficiência e mais respeito aos ciclos da natureza.</p>
+       </div>
+       <div id="statsGrid" class="grid grid-cols-3 gap-1 p-2">
+        <div class="rounded-[1.75rem] p-5 text-center">
+         <p class="stat-number font-extrabold">+</p>
+         <p class="stat-label mt-1 text-xs font-bold uppercase tracking-[0.16em]">produtividade</p>
+        </div>
+        <div class="rounded-[1.75rem] p-5 text-center">
+         <p class="stat-number font-extrabold">-</p>
+         <p class="stat-label mt-1 text-xs font-bold uppercase tracking-[0.16em]">desperdício</p>
+        </div>
+        <div class="rounded-[1.75rem] p-5 text-center">
+         <p class="stat-number font-extrabold">∞</p>
+         <p class="stat-label mt-1 text-xs font-bold uppercase tracking-[0.16em]">futuro</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+   <footer class="relative z-10 w-full px-5 pb-6 sm:px-8 lg:px-10">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 rounded-full border px-5 py-4 text-center sm:flex-row">
+     <p id="footerText" class="font-bold">O campo que alimenta também pode regenerar.</p><a id="footerLink" href="#inicio" class="focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold"> Voltar ao topo <i data-lucide="arrow-up" class="h-4 w-4"></i> </a>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#20351F",
+      surface_color: "#F2E6C8",
+      text_color: "#FFF8E6",
+      primary_action_color: "#DFA441",
+      secondary_action_color: "#6FA35B",
+      font_family: "Manrope",
+      font_size: 16,
+      site_title: "Agro forte, futuro sustentável",
+      site_subtitle: "Equilíbrio entre produção e meio ambiente",
+      hero_description: "Um novo caminho para produzir mais, preservar melhor e cuidar das próximas gerações.",
+      primary_button_text: "Conheça as soluções",
+      secondary_button_text: "Ver impacto",
+      section_title: "Produzir com inteligência é preservar o amanhã",
+      card_one_title: "Tecnologia no campo",
+      card_one_text: "Uso de dados, irrigação eficiente e manejo inteligente para reduzir desperdícios.",
+      card_two_title: "Solo vivo",
+      card_two_text: "Práticas que fortalecem a fertilidade natural e protegem a biodiversidade.",
+      card_three_title: "Energia limpa",
+      card_three_text: "Fontes renováveis e processos mais limpos para uma produção de menor impacto.",
+      footer_text: "O campo que alimenta também pode regenerar."
+    };
+
+    const elements = {};
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      const bigint = parseInt(clean, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function setText(id, value) {
+      if (elements[id]) {
+        elements[id].textContent = value;
+      }
+    }
+
+    async function onConfigChange(config) {
+      const background = config.background_color || defaultConfig.background_color;
+      const surface = config.surface_color || defaultConfig.surface_color;
+      const text = config.text_color || defaultConfig.text_color;
+      const primary = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const font = config.font_family || defaultConfig.font_family;
+      const baseSize = Number(config.font_size || defaultConfig.font_size);
+
+      const fontStack = `${font}, Manrope, Verdana, sans-serif`;
+      const titleFontStack = `Fraunces, ${font}, Georgia, serif`;
+
+      document.body.style.fontFamily = fontStack;
+      elements.app.style.background = `
+        radial-gradient(circle at 18% 16%, ${hexToRgba(secondary, 0.38)} 0, transparent 30%),
+        radial-gradient(circle at 88% 22%, ${hexToRgba(primary, 0.28)} 0, transparent 26%),
+        linear-gradient(135deg, ${background} 0%, #172415 58%, #2b3b1c 100%)
+      `;
+      elements.app.style.color = text;
+
+      setText("siteTitle", config.site_title || defaultConfig.site_title);
+      setText("siteSubtitle", config.site_subtitle || defaultConfig.site_subtitle);
+      setText("heroDescription", config.hero_description || defaultConfig.hero_description);
+      setText("primaryButtonText", config.primary_button_text || defaultConfig.primary_button_text);
+      setText("secondaryButtonText", config.secondary_button_text || defaultConfig.secondary_button_text);
+      setText("sectionTitle", config.section_title || defaultConfig.section_title);
+      setText("cardOneTitle", config.card_one_title || defaultConfig.card_one_title);
+      setText("cardOneText", config.card_one_text || defaultConfig.card_one_text);
+      setText("cardTwoTitle", config.card_two_title || defaultConfig.card_two_title);
+      setText("cardTwoText", config.card_two_text || defaultConfig.card_two_text);
+      setText("cardThreeTitle", config.card_three_title || defaultConfig.card_three_title);
+      setText("cardThreeText", config.card_three_text || defaultConfig.card_three_text);
+      setText("footerText", config.footer_text || defaultConfig.footer_text);
+
+      elements.siteTitle.style.fontFamily = titleFontStack;
+      elements.siteTitle.style.fontSize = `${baseSize * 4.1}px`;
+      elements.siteSubtitle.style.fontSize = `${baseSize * 1.55}px`;
+      elements.heroDescription.style.fontSize = `${baseSize * 1.05}px`;
+      elements.brandText.style.fontSize = `${baseSize * 1.05}px`;
+      elements.sectionTitle.style.fontFamily = titleFontStack;
+      elements.sectionTitle.style.fontSize = `${baseSize * 2.15}px`;
+      elements.impactTitle.style.fontFamily = titleFontStack;
+      elements.impactTitle.style.fontSize = `${baseSize * 2.05}px`;
+
+      ["sectionText", "impactText", "cardOneText", "cardTwoText", "cardThreeText", "footerText"].forEach(id => {
+        elements[id].style.fontSize = `${baseSize}px`;
+      });
+
+      ["cardOneTitle", "cardTwoTitle", "cardThreeTitle", "tractorTitle"].forEach(id => {
+        elements[id].style.fontSize = `${baseSize * 1.25}px`;
+      });
+
+      ["primaryButton", "secondaryButton", "footerLink", "eyebrow"].forEach(id => {
+        elements[id].style.fontSize = `${baseSize * 0.9}px`;
+      });
+
+      elements.badgeNumber.style.fontSize = `${baseSize * 1.7}px`;
+      elements.badgeText.style.fontSize = `${baseSize * 0.75}px`;
+      document.querySelectorAll(".stat-number").forEach(item => item.style.fontSize = `${baseSize * 2.6}px`);
+      document.querySelectorAll(".stat-label").forEach(item => item.style.fontSize = `${baseSize * 0.68}px`);
+
+      elements.logoMark.style.backgroundColor = primary;
+      elements.logoMark.style.color = background;
+      elements.brandText.style.color = text;
+
+      elements.eyebrow.style.backgroundColor = hexToRgba(surface, 0.12);
+      elements.eyebrow.style.color = surface;
+      elements.eyebrow.style.border = `1px solid ${hexToRgba(surface, 0.22)}`;
+
+      elements.siteTitle.style.color = text;
+      elements.siteSubtitle.style.color = primary;
+      elements.heroDescription.style.color = hexToRgba(text, 0.84);
+
+      elements.primaryButton.style.backgroundColor = primary;
+      elements.primaryButton.style.color = background;
+      elements.primaryButton.style.boxShadow = `0 20px 45px ${hexToRgba(primary, 0.25)}`;
+
+      elements.secondaryButton.style.borderColor = hexToRgba(surface, 0.32);
+      elements.secondaryButton.style.backgroundColor = hexToRgba(surface, 0.1);
+      elements.secondaryButton.style.color = surface;
+
+      elements.visualPanel.style.backgroundColor = hexToRgba(surface, 0.1);
+      elements.visualPanel.style.borderColor = hexToRgba(surface, 0.22);
+      elements.sunOrb.style.background = `radial-gradient(circle, ${primary} 0%, ${hexToRgba(primary, 0.45)} 48%, transparent 72%)`;
+
+      elements.hillBack.setAttribute("fill", hexToRgba(secondary, 0.58));
+      elements.hillFront.setAttribute("fill", hexToRgba(surface, 0.9));
+      elements.cropLine1.setAttribute("stroke", hexToRgba(background, 0.42));
+      elements.cropLine2.setAttribute("stroke", hexToRgba(secondary, 0.82));
+      elements.cropLine3.setAttribute("stroke", hexToRgba(primary, 0.82));
+
+      elements.floatingBadge.style.backgroundColor = hexToRgba(surface, 0.92);
+      elements.floatingBadge.style.borderColor = hexToRgba(text, 0.18);
+      elements.floatingBadge.style.color = background;
+      elements.badgeIcon.style.backgroundColor = secondary;
+      elements.badgeIcon.style.color = text;
+
+      elements.tractorCard.style.backgroundColor = hexToRgba(background, 0.82);
+      elements.tractorCard.style.borderColor = hexToRgba(surface, 0.18);
+      elements.tractorCard.style.color = text;
+      elements.tractorLabel.style.backgroundColor = primary;
+      elements.tractorLabel.style.color = background;
+      elements.tractorIcon.style.backgroundColor = secondary;
+      elements.tractorIcon.style.color = text;
+      elements.tractorText.style.color = hexToRgba(text, 0.74);
+
+      elements.sectionIntro.style.backgroundColor = hexToRgba(surface, 0.96);
+      elements.sectionIntro.style.borderColor = hexToRgba(text, 0.14);
+      elements.sectionIntro.style.color = background;
+      elements.sectionKicker.style.color = secondary;
+      elements.sectionText.style.color = hexToRgba(background, 0.78);
+
+      ["cardOne", "cardTwo", "cardThree"].forEach((id, index) => {
+        elements[id].style.backgroundColor = index === 1 ? hexToRgba(secondary, 0.92) : hexToRgba(surface, 0.96);
+        elements[id].style.borderColor = hexToRgba(text, 0.14);
+        elements[id].style.color = index === 1 ? text : background;
+        elements[id].style.boxShadow = `0 22px 55px ${hexToRgba(background, 0.18)}`;
+        const iconBox = elements[id].querySelector("div");
+        iconBox.style.backgroundColor = index === 1 ? hexToRgba(background, 0.2) : hexToRgba(primary, 0.22);
+        iconBox.style.color = index === 1 ? text : background;
+      });
+
+      elements.cardOneText.style.color = hexToRgba(background, 0.74);
+      elements.cardTwoText.style.color = hexToRgba(text, 0.82);
+      elements.cardThreeText.style.color = hexToRgba(background, 0.74);
+
+      elements.impactPanel.style.backgroundColor = hexToRgba(background, 0.78);
+      elements.impactPanel.style.borderColor = hexToRgba(surface, 0.18);
+      elements.impactKicker.style.color = primary;
+      elements.impactText.style.color = hexToRgba(text, 0.78);
+      elements.statsGrid.style.backgroundColor = hexToRgba(surface, 0.1);
+
+      document.querySelectorAll("#statsGrid > div").forEach((item, index) => {
+        item.style.backgroundColor = index === 2 ? primary : hexToRgba(surface, 0.92);
+        item.style.color = index === 2 ? background : background;
+      });
+
+      document.querySelector("footer > div").style.backgroundColor = hexToRgba(surface, 0.1);
+      document.querySelector("footer > div").style.borderColor = hexToRgba(surface, 0.2);
+      elements.footerText.style.color = text;
+      elements.footerLink.style.backgroundColor = secondary;
+      elements.footerLink.style.color = text;
+
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.style.color = text;
+        link.style.fontSize = `${baseSize * 0.9}px`;
+      });
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function initializeElements() {
+      [
+        "app", "logoMark", "brandText", "eyebrow", "siteTitle", "siteSubtitle", "heroDescription",
+        "primaryButton", "secondaryButton", "primaryButtonText", "secondaryButtonText",
+        "visualPanel", "sunOrb", "hillBack", "hillFront", "cropLine1", "cropLine2", "cropLine3",
+        "floatingBadge", "badgeIcon", "badgeNumber", "badgeText", "tractorCard", "tractorLabel",
+        "tractorIcon", "tractorTitle", "tractorText", "sectionIntro", "sectionKicker", "sectionTitle",
+        "sectionText", "cardOne", "cardOneTitle", "cardOneText", "cardTwo", "cardTwoTitle",
+        "cardTwoText", "cardThree", "cardThreeTitle", "cardThreeText", "impactPanel", "impactKicker",
+        "impactTitle", "impactText", "statsGrid", "footerText", "footerLink"
+      ].forEach(id => {
+        elements[id] = document.getElementById(id);
+      });
+    }
+
+    function initElementSdk() {
+      if (!window.elementSdk) {
+        onConfigChange(defaultConfig);
+        return;
+      }
+
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["site_title", config.site_title || defaultConfig.site_title],
+          ["site_subtitle", config.site_subtitle || defaultConfig.site_subtitle],
+          ["hero_description", config.hero_description || defaultConfig.hero_description],
+          ["primary_button_text", config.primary_button_text || defaultConfig.primary_button_text],
+          ["secondary_button_text", config.secondary_button_text || defaultConfig.secondary_button_text],
+          ["section_title", config.section_title || defaultConfig.section_title],
+          ["card_one_title", config.card_one_title || defaultConfig.card_one_title],
+          ["card_one_text", config.card_one_text || defaultConfig.card_one_text],
+          ["card_two_title", config.card_two_title || defaultConfig.card_two_title],
+          ["card_two_text", config.card_two_text || defaultConfig.card_two_text],
+          ["card_three_title", config.card_three_title || defaultConfig.card_three_title],
+          ["card_three_text", config.card_three_text || defaultConfig.card_three_text],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initializeElements();
+      initElementSdk();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a01417b809637d74',t:'MTc3OTcwNzQxNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
